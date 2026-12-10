@@ -1,0 +1,2 @@
+Burger|A tasty burger.|999
+Fries|Crispy fries!|9999
