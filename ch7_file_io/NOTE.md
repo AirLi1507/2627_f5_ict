@@ -69,6 +69,6 @@ if os.path.exists("/path/to/file"):
 
 In addition, before opening the file, we could also check if the file exists, by calling `os.path.exists()` to see if the path to that specific file is valid.
 
-# Conclusion
+## Conclusion
 
 Overall, this chapter consists of fundamental file I/O operations in Python, primarily focusing on the built-in `open()` function and its methods. Although they are straightforward, revising them remains vital, as they play a key role in my upcoming School-Based Assignment (SBA) project.
