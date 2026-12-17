@@ -1,54 +1,35 @@
-let min: number = -1;
-let max: number = -1;
-let n: number = -1;
-let arr: number[] = [];
-
-const promptMin: string = "Input minimum value: ";
-const promptMax: string = "Input maximum value: ";
-const promptN: string = "Input number of items: ";
-
-process.stdout.write(promptMin);
-
-for await (const line of console) {
-  min = parseInt(line);
-  if (min < 0) {
-    process.stdout.write(promptMin);
-  } else {
-    break
+function input<T>(text: string, type: "string" | "number"): T {
+  while (true) {
+    const userInput: string | null = prompt(text);
+    if (userInput) {
+      switch (type) {
+        case "number":
+          if (Number.isInteger(parseInt(userInput))) return parseInt(userInput) as T;
+          continue
+        default:
+          return userInput as T;
+      }
+    } else process.exit(0);
   }
 }
 
-process.stdout.write(promptMax);
+const min: number = input<number>("Input minimum value", "number")
+let max: number = input<number>("Input maximum value", "number")
+while (max <= min) max = input<number>("Input maximum value", "number")
+const n: number = input<number>("Input number of items", "number")
+const filename: string = input<string>("Output filename", "string")
 
-for await (const line of console) {
-  max = parseInt(line);
-  if (max < min) {
-    process.stdout.write(promptMax);
-  } else {
-    break
-  }
-}
-
-process.stdout.write(promptN);
-
-for await (const line of console) {
-  n = parseInt(line);
-  if (n < 1) {
-    process.stdout.write(promptN);
-  } else {
-    break;
-  }
-}
-
-for (let i: number = 0; i < n; i++) {
-  arr.push(min + Math.floor(Math.random() * (max - min + 1)));
-}
+const arr: number[] = Array.from({ length: n }, (): number => min + Math.floor(Math.random() * (max - min + 1)))
 
 console.log(`Generated array: ${arr}`);
+
 Bun
-  .file("array.txt")
+  .file(filename)
   .write(`[${arr.toString()}]\n`)
   .catch(err => {
-    if (err instanceof Error) console.error(`An error occurred while writing array to disk.`);
+    if (err instanceof Error) {
+      console.error(`An error occurred while writing array to disk.`);
+      process.exit(-1)
+    }
   })
-  .finally(() => console.log("Successfully saved array in array.txt."));
+  .finally(() => console.log(`Successfully saved array in ${filename}.`));
